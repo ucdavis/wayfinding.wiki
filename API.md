@@ -78,8 +78,34 @@ to change to using accessible routes and avoiding stairs
 
 ## checkMap
 
+will return a report to the console showing detected errors in the map.
+
+    $('#myMaps').wayfinding('checkMap');
+
 ## getDataStore
 
 ## getRoutes
+
+when there is an active route this will return an object representing the route
+
+    $('#myMaps').wayfinding('getRoutes');
+
+If there is no route:
+
+    {
+      distance: Infinity
+      endpoint: false
+      solution: empty array
+      startpoint: string
+    }
+
+If there is a route:
+
+    {
+      distance: unitless distance corresponding to SVG path distance
+      endpoint: string
+      solution: array of objects {floor, segment, type}
+      startpoint: string
+    }
 
 ## destroy
