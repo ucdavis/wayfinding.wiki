@@ -84,6 +84,10 @@ will return a report to the console showing detected errors in the map.
 
 ## getDataStore
 
+will return a representation of the parsed collection of all loaded maps
+
+    $('#myMaps').wayfinding('getDataStore');
+
 ## getRoutes
 
 when there is an active route this will return an object representing the route
