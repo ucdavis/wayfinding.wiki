@@ -4,11 +4,11 @@ Call with:
 
     $('#myMaps').wayfinding();
 
-The initialize call needs an object with at least `'maps'`, `'defaultMap'`, and `startpoint` set in order to be useful.
+The initialize call needs an object with at least `'maps'`, `'defaultMap'`, and `startpoint` set in order to be useful. Technically these have defaults, but unless you map is named `floorplan.svg` and your defaultMap name is `map.1` and your startpoint is `startpoint` you are going to need to provide some configuration.
 
 ### maps
 
-an array of objects with `path` and `id`
+an array of objects with `path` and `id`. The path, including filename, is the URI for the the svg file to use for either the floor or region. The id is used to change floors and as a part of the identifier for portals to indicate which other map the portal binds to.
 
     'maps': [
       {'path': 'demo_map_1.svg', 'id': 'floor1'},
@@ -26,13 +26,30 @@ If not supplied with default to:
       width: 3
     },
 
+- `color` is any valid CSS color including #ff00ff notation.
+- `radius` is the turn radius in SVG integer units to use when smoothing the solution path for drawing it
+- `speed` controls the rate at which the solution path is animated to the screen
+- `width` controls the width of the solution path in pixels, but it may be scaled.
+
 ### startpoint
 
 either a string or a function that will return the identifier of the point to start the routing from
 
+Both
+```
+'startpoint': 'lcd.1',
+```
+and
+```
+'startpoint': function () {
+	return 'lcd.1';
+},
+```
+are valid.
+
 ### endpoint
 
-either a string or a function that will return the identifier of the destination
+either a string or a function that will return the identifier of the destination. Formatting is similar to startpoint.
 
 ### accessibleRoute
 
@@ -40,7 +57,7 @@ a Boolean that defaults to false; which will allow the route returned to take st
 
 ### defaultMap
 
-a function to return the id of the map that should be displayed by default
+either a string or a function to return the id of the map that should be displayed by default. Formatting is similar to startpoint.
 
 ### loadMessage
 
