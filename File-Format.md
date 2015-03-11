@@ -1,8 +1,30 @@
-Map files can be created via any SVG tool.
+Map files can be created via any SVG editor.
+
+Adobe Illustrator has produced maps that are in production. Inkscape was found to add extra elements and attributes to the .svg files.
+
+## Overview
+
+The map file should have a background graphic to provide spacial context. We've had good luck with reasonably high resolution .png files.
+
+Then on top of this the rooms can be traced as paths which can either be filled or just the outline of the room. The rooms then should be made clickable and have an id attached. These could either be visible, or not depending on your needs
+
+Doors are line segments that represent endpoints on the map. They have ids that are the same as the rooms (the non-xml use of duplicated ids is handled by the code). One end of the line should have x and y coordinates that match the same coordinates of a path segments. These will be hidden by the code.
+
+Paths are line segments without any id. They work by joining ends with matching coordinates. These are hidden by the code.
+
+If the routing will involved more than one map, for example multiple floors then portals which are like doors need to be added. They too will be hidden by the code.
 
 ## Structure
 
-Within the SVG file there should be group elements for `Rooms`, `Portals`, `Doors`, and `Paths` under the root element. There can be other elements to hold the graphical representation of the map. 
+Within the SVG file there should be group elements for `Rooms`, `Portals`, `Doors`, and `Paths` under the root element. There can be other elements to hold the graphical representation of the map.
+
+### Base graphic
+
+This provides the base map on top of which everything else is drawn.
+
+    <g id="Base">
+        <image overflow="visible" opacity="0.35" enable-background="new" width="3400" height="2200" xlink:href="images/floor_0.png" transform="matrix(0.3556 0 0 0.3556 55.8589 21.1343)"></image>
+    </g>
 
 ### Rooms
 
