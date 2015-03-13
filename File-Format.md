@@ -42,6 +42,15 @@ In Illustrator 4 the Attributes window has a URL field that should be set to "`#
 
 ![Attributes URL dialog](http://i.imgur.com/qxxLMna.png)
 
+The Layers windows will allow you to give id's to groups or elements:
+
+![layers window](http://i.imgur.com/E3XVxqe.png)
+
+Double clicking on an entry in the layers window brings up this options dialog
+
+![options dialog](http://i.imgur.com/LGDr7R9.png)
+
+
 ### Portals
 
 Portals do not display on the map, but provide a point at which maps can be joined so that travel from one map can continue onto another map.
