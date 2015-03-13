@@ -38,6 +38,10 @@ The Rooms group should consist of `<a>` elements that identify the room and make
         </g>
       </a>
 
+In Illustrator 4 the Attributes window has a URL field that should be set to "`#`" in order to make rooms clickable.
+
+![Attributes URL dialog](http://i.imgur.com/qxxLMna.png)
+
 ### Portals
 
 Portals do not display on the map, but provide a point at which maps can be joined so that travel from one map can continue onto another map.
