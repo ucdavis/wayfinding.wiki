@@ -75,7 +75,7 @@ Sets the behavior for the use of dataStores.
 
 Boolean. If set to true map pins will be shown for the startpoint and endpoint.
 
-### LocationIndicator
+### locationIndicator
 
 Styling for the map pins if displayed:
 
